@@ -1,0 +1,36 @@
+@GestionFacturasAPI_HostAddress = https://localhost:44380
+
+### Obtener todos los clientes (Debería regresar una lista vacía [] al principio)
+GET {{GestionFacturasAPI_HostAddress}}/api/clientes
+Accept: application/json
+
+###
+
+### Crear un nuevo cliente de prueba
+POST {{GestionFacturasAPI_HostAddress}}/api/clientes
+Content-Type: application/json
+
+{
+  "nombre": "César Mendoza",
+  "rfc": "MENC900101ABC",
+  "correo": "cesar@ejemplo.com"
+}
+
+###
+
+### Obtener todas las facturas
+GET {{GestionFacturasAPI_HostAddress}}/api/facturas
+Accept: application/json
+
+###
+
+### Crear una factura para el cliente ID 1
+POST {{GestionFacturasAPI_HostAddress}}/api/facturas
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "folio": "FAC-0001",
+  "monto": 1500.50,
+  "descripcion": "Servicios de desarrollo de software integral"
+}
