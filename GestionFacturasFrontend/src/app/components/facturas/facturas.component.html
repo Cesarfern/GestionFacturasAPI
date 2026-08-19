@@ -1,0 +1,91 @@
+<div class="container mt-4">
+  <h2>Control de Facturas</h2>
+  <p class="text-muted">Historial de facturas emitidas en el sistema.</p>
+
+  <div class="card p-4 shadow-sm bg-light border-0">
+    <h4 class="mb-3 text-secondary">{{ esEdicion ? 'Editar Factura' : 'Emitir Nueva Factura' }}</h4>
+    <form (ngSubmit)="guardarFactura()">
+      <div class="row g-3">
+        <div class="col-md-2">
+          <label class="form-label fw-bold text-muted small">Folio:</label>
+          <input type="text" name="folio" [(ngModel)]="factura.folio" class="form-control" placeholder="Ej. FAC-0002">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-bold text-muted small">Descripción:</label>
+          <input type="text" name="descripcion" [(ngModel)]="factura.descripcion" class="form-control" placeholder="Servicios prestados...">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label fw-bold text-muted small">Total ($):</label>
+          <input type="number" name="total" [(ngModel)]="factura.total" class="form-control">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-bold text-muted small">Seleccionar Cliente:</label>
+          <select name="clienteId" [(ngModel)]="factura.clienteId" class="form-select">
+            <option value="0" disabled selected>-- Selecciona un cliente --</option>
+            <option *ngFor="let cliente of listaClientes" [value]="cliente.id">
+              {{ cliente.nombre }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mt-4">
+        <button type="submit" [ngClass]="esEdicion ? 'btn btn-warning text-dark' : 'btn btn-success'" class="fw-bold shadow-sm">
+          <i [ngClass]="esEdicion ? 'bi bi-pencil-square' : 'bi bi-plus-circle-fill'"></i>
+          {{ esEdicion ? ' Actualizar Factura' : ' Emitir Factura' }}
+        </button>
+
+        <button *ngIf="esEdicion" type="button" (click)="limpiarFormulario()" class="btn btn-outline-secondary fw-bold">
+          Cancelar
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card shadow-sm border-0 mt-4">
+    <div class="table-responsive">
+      <div *ngIf="listaFacturas.length === 0" class="p-4 text-center text-muted">
+        No hay facturas registradas aún...
+      </div>
+
+      <table *ngIf="listaFacturas.length > 0" class="table table-hover align-middle m-0">
+        <thead class="table-dark">
+          <tr>
+            <th class="ps-4">ID</th>
+            <th>Folio</th>
+            <th>Descripción</th>
+            <th>Monto</th>
+            <th>Cliente Vinculado</th>
+            <th class="pe-4 text-center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let f of listaFacturas">
+            <td class="ps-4 fw-bold text-secondary">#{{ f.id }}</td>
+            <td><span class="badge bg-info text-dark fw-bold font-monospace">{{ f.folio }}</span></td>
+            <td class="fw-semibold text-dark">{{ f.descripcion }}</td>
+            <td class="fw-bold text-success">
+              {{ f.total | currency:'USD':'symbol':'1.2-2' }}
+            </td>
+            <td>
+              <span class="text-primary fw-medium">
+                <i class="bi bi-person-badge me-1"></i>
+                {{ f.cliente?.nombre || 'ID Cliente: ' + f.clienteId }}
+              </span>
+            </td>
+            <td class="pe-4 text-center">
+              <div class="btn-group" role="group">
+                <button (click)="seleccionarFactura(f)" class="btn btn-outline-warning btn-sm shadow-sm text-dark" title="Editar Factura">
+                  <i class="bi bi-pencil-fill"></i> Editar
+                </button>
+                <button (click)="eliminarFactura(f.id)" class="btn btn-outline-danger btn-sm shadow-sm" title="Eliminar Factura">
+                  <i class="bi bi-trash-fill"></i> Borrar
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
